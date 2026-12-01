@@ -31,6 +31,7 @@ public class Livro {
         this.titulo = titulo;
         this.autor = autor;
         this.ano = ano;
+        this.disponivel = true;
     }
 
     // GETTERS E SETTERS

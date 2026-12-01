@@ -159,6 +159,11 @@ public class TelaLivros extends JFrame {
                 controles.add(buscar);
                 controles.add(botaoCapa);
 
+                JButton botaoNovo =
+                        new JButton("Novo livro");
+
+                controles.add(botaoNovo);
+
                 // Ações
                 JPanel acoes = new JPanel(
                                 new FlowLayout(FlowLayout.LEFT, 8, 8));
@@ -220,6 +225,10 @@ public class TelaLivros extends JFrame {
 
                 campoId.addActionListener(
                                 e -> buscarLivro());
+                
+                botaoNovo.addActionListener(
+                        e -> novoLivro()
+                );
 
                 carregarLivros();
         }
@@ -294,11 +303,13 @@ public class TelaLivros extends JFrame {
                         e.printStackTrace();
 
                         JOptionPane.showMessageDialog(
-                                        this,
-                                        "Não foi possível carregar os livros. " +
-                                                        "Verifique a conexão com o MariaDB.",
-                                        "Erro de conexão",
-                                        JOptionPane.ERROR_MESSAGE);
+                            this,
+                            "Não foi possível carregar os livros. " +
+                            "Verifique a conexão com o MariaDB.",
+                            "Erro de conexão",
+                            JOptionPane.ERROR_MESSAGE);
+
+                       
                 }
         }
 
@@ -347,7 +358,28 @@ public class TelaLivros extends JFrame {
                         return;
                 }
 
-                Livro livro = dao.buscarLivroPorId(id);
+                Livro livro;
+
+                try {
+
+                        livro = dao.buscarLivroPorId(id);
+
+                } catch (PersistenciaException e) {
+
+                        status.setText(
+                                "Erro ao consultar o banco."
+                        );
+
+                        JOptionPane.showMessageDialog(
+                                this,
+                                "Não foi possível buscar o livro. " +
+                                "Verifique a conexao com o MariaDB.",
+                                "Erro de conexao",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+
+                        return;
+                }
 
                 modelo.setRowCount(0);
 
@@ -517,6 +549,13 @@ public class TelaLivros extends JFrame {
                 } catch (java.io.IOException e) {
                         return null;
                 }
+        }
+
+        private void novoLivro() {
+
+                new TelaCadastroLivro(this).setVisible(true);
+
+                carregarLivros();
         }
 
         // Inicialização

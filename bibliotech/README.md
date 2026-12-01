@@ -163,3 +163,23 @@ Os testes devem verificar os métodos implementados em LivroDAO, validando a ins
 Recomenda-se utilizar registros de teste e conferir o resultado das operações no banco de dados. Para evitar alterações acidentais, prefira executar os testes em um banco de dados separado do ambiente utilizado pela aplicação.
 
 Os nomes TesteLivroDAO e TesteConexao são ilustrativos. Caso essas classes ainda não existam, será necessário criá-las antes de executar os testes.
+
+## Banco de dados: como recriar
+
+A estrutura esta em `banco.sql`. No codespace, dentro da pasta `bibliotech`:
+
+```
+sudo service mariadb start
+sudo mariadb < banco.sql
+```
+
+O arquivo cria o banco `bibliotech` e a tabela`livros`, ja com a coluna `capa`. O usuario `bibliotech` e a senha dele nao estao no arquivo: crie como na aula 42 e informe pelas variaveis `DB_USER` e `DB_PASSWORD`.
+
+## Corecoes da Aula 47
+
+| # | Sintoma | Causa | Onde corrigi | Como verificado |
+|---|---|---|---|---|
+| P1 | livro lido do banco aparecia como emprestado | o construtor com `id` nao iniciava `disponivel` | `Livro.java` | `java -cp ".:lib/*" TesteCorrecoes ` |
+| P2 | `ALTER TABLE` recusado, erro 1142 | o usuario `bibliotech` nao pode mudar a estrutura | `banco.sql`, rodado como administrador | `DESCRIBE livros` |
+| P3 | o cadastro com validacao nao compilava | a chamada mandava um `Livro` e o DAO recebe titulo, autor e ano | `TelaCadastroLivro.java` | botao Novo livro e `TesteCorrecoes` |
+| P4 | a busca dizia "Livro nao encontrado" com o banco parado | o DAO devolvia `null` para dois motivos diferentes | `LivroDAO.java` e `TelaLivros.java` | parar o MariaDB e buscar |
